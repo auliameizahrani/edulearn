@@ -442,6 +442,504 @@
                 gap: 6px;
             }
         }
+
+        /* Tambahan halaman Notifikasi */
+        #notificationSettingsPanel {
+            display: none;
+        }
+
+        #notificationSettingsPanel .notification-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        #notificationSettingsPanel .notification-row p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        #notificationSettingsPanel .notification-types {
+            margin-top: 25px;
+        }
+
+        #notificationSettingsPanel .notification-types h3 {
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        #notificationSettingsPanel .notification-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #notificationSettingsPanel input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #1264f5;
+        }
+
+        #notificationSettingsPanel .notification-switch {
+            width: 48px;
+            height: 25px;
+            accent-color: #1264f5;
+            cursor: pointer;
+        }
+
+
+    #appearanceSettingsPanel {
+        display: none;
+        width: 100%;
+    }
+
+    #appearanceSettingsPanel .settings-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 25px;
+        width: 100%;
+        min-height: 370px;
+    }
+
+    #appearanceSettingsPanel h2 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 25px;
+    }
+
+    #appearanceSettingsPanel .appearance-section {
+        margin-top: 20px;
+    }
+
+    #appearanceSettingsPanel .appearance-section h3 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 8px;
+    }
+
+    #appearanceSettingsPanel .appearance-description {
+        font-size: 13px;
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    #appearanceSettingsPanel .theme-options {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    #appearanceSettingsPanel .theme-option {
+        display: block;
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        padding: 15px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    #appearanceSettingsPanel .theme-option:has(input:checked) {
+        border: 2px solid #1765ed;
+        background: #f0f6ff;
+    }
+
+    #appearanceSettingsPanel .theme-option input {
+        width: 16px;
+        height: 16px;
+        accent-color: #1765ed;
+        margin-right: 7px;
+        cursor: pointer;
+    }
+
+    #appearanceSettingsPanel .theme-name {
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 600;
+        color: #263449;
+    }
+
+    #appearanceSettingsPanel .theme-preview {
+        height: 110px;
+        width: 100%;
+        border-radius: 7px;
+        margin-top: 15px;
+        padding: 10px;
+        display: flex;
+        gap: 7px;
+        overflow: hidden;
+    }
+
+    #appearanceSettingsPanel .preview-sidebar {
+        width: 25%;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+
+    #appearanceSettingsPanel .preview-content {
+        flex: 1;
+        border-radius: 4px;
+        padding: 9px;
+    }
+
+    #appearanceSettingsPanel .preview-line {
+        height: 7px;
+        border-radius: 5px;
+        margin-bottom: 9px;
+    }
+
+    #appearanceSettingsPanel .light-preview {
+        background: #f1f5f9;
+    }
+
+    #appearanceSettingsPanel .light-preview .preview-sidebar {
+        background: #061735;
+    }
+
+    #appearanceSettingsPanel .light-preview .preview-content {
+        background: #ffffff;
+    }
+
+    #appearanceSettingsPanel .light-preview .preview-line {
+        background: #bfdbfe;
+    }
+
+    #appearanceSettingsPanel .dark-preview {
+        background: #111827;
+    }
+
+    #appearanceSettingsPanel .dark-preview .preview-sidebar {
+        background: #030712;
+    }
+
+    #appearanceSettingsPanel .dark-preview .preview-content {
+        background: #1f2937;
+    }
+
+    #appearanceSettingsPanel .dark-preview .preview-line {
+        background: #475569;
+    }
+
+    #appearanceSettingsPanel .auto-preview {
+        background: linear-gradient(90deg, #f1f5f9 50%, #111827 50%);
+    }
+
+    #appearanceSettingsPanel .auto-preview .preview-sidebar {
+        background: linear-gradient(90deg, #061735 50%, #030712 50%);
+    }
+
+    #appearanceSettingsPanel .auto-preview .preview-content {
+        background: linear-gradient(90deg, #ffffff 50%, #1f2937 50%);
+    }
+
+    #appearanceSettingsPanel .auto-preview .preview-line {
+        background: #94a3b8;
+    }
+
+    #appearanceSettingsPanel .save-area {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 22px;
+    }
+
+    #appearanceSettingsPanel .save-button {
+        background: #1765ed;
+        color: #ffffff;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    #appearanceSettingsPanel .save-button:hover {
+        background: #0d50c5;
+    }
+
+    .settings-menu button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 15px 18px;
+        margin-bottom: 5px;
+        border: 1px solid transparent;
+        border-radius: 11px;
+        background: transparent;
+        color: #263449;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .settings-menu button.active {
+        color: #1765ed;
+        background: #ffffff;
+        border: 1px solid #1765ed;
+        border-bottom: 5px solid #1765ed;
+        border-radius: 11px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+        #appearanceSettingsPanel .theme-options {
+            grid-template-columns: 1fr;
+        }
+
+        #appearanceSettingsPanel .settings-card {
+            padding: 18px;
+        }
+    }
+
+    /* TEMA GELAP EDULEARN */
+    body.dark-mode {
+        background: #111827;
+        color: #f9fafb;
+    }
+
+    body.dark-mode .topbar {
+        background: #1f2937;
+        border-bottom-color: #374151;
+    }
+
+    body.dark-mode .hamburger,
+    body.dark-mode .notification {
+        color: #f9fafb;
+    }
+
+    body.dark-mode .profile-info strong {
+        color: #f9fafb;
+    }
+
+    body.dark-mode .profile-info span,
+    body.dark-mode .dropdown {
+        color: #cbd5e1;
+    }
+
+    body.dark-mode .content {
+        background: linear-gradient(
+            180deg,
+            #1e3a5f 0%,
+            #17243a 35%,
+            #111827 100%
+        );
+    }
+
+    body.dark-mode .page-heading h1,
+    body.dark-mode .page-heading p {
+        color: #f9fafb;
+    }
+
+    body.dark-mode .settings-menu,
+    body.dark-mode .settings-card,
+    body.dark-mode #appearanceSettingsPanel .settings-card {
+        background: #1f2937;
+        border-color: #374151;
+    }
+
+    body.dark-mode .settings-menu button {
+        color: #cbd5e1;
+    }
+
+    body.dark-mode .settings-menu button.active {
+        background: #26364d;
+        color: #60a5fa;
+        border-color: #3b82f6;
+    }
+
+    body.dark-mode .settings-menu button:hover:not(.active) {
+        background: #374151;
+    }
+
+    body.dark-mode .settings-card h2,
+    body.dark-mode #appearanceSettingsPanel h2,
+    body.dark-mode #appearanceSettingsPanel h3 {
+        color: #f9fafb;
+    }
+
+    body.dark-mode .form-row label,
+    body.dark-mode #appearanceSettingsPanel .appearance-description,
+    body.dark-mode #notificationSettingsPanel .notification-row p {
+        color: #cbd5e1;
+    }
+
+    body.dark-mode .form-row input[type="text"],
+    body.dark-mode .form-row textarea {
+        background: #111827;
+        color: #f9fafb;
+        border-color: #475569;
+    }
+
+    body.dark-mode #notificationSettingsPanel .notification-row {
+        border-bottom-color: #374151;
+    }
+
+    body.dark-mode #notificationSettingsPanel .notification-types h3 {
+        color: #f9fafb;
+    }
+
+    body.dark-mode #notificationSettingsPanel .notification-option {
+        color: #e5e7eb;
+    }
+
+    body.dark-mode #appearanceSettingsPanel .theme-option {
+        background: #111827;
+        border-color: #475569;
+    }
+
+    body.dark-mode #appearanceSettingsPanel .theme-option:has(input:checked) {
+        background: #26364d;
+        border-color: #3b82f6;
+    }
+
+    body.dark-mode #appearanceSettingsPanel .theme-name {
+        color: #f9fafb;
+    }
+
+    body.dark-mode .upload-button {
+        background: #1f2937;
+        border-color: #475569;
+    }
+
+
+    /* PENGATURAN BAHASA */
+
+    #languageSettingsPanel {
+        display: none;
+        width: 100%;
+    }
+
+    #languageSettingsPanel .language-section {
+        margin-top: 20px;
+    }
+
+    #languageSettingsPanel h3 {
+        font-size: 16px;
+        color: #1f2937;
+        margin-bottom: 8px;
+    }
+
+    #languageSettingsPanel .language-description {
+        font-size: 13px;
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    #languageSettingsPanel .language-option {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px;
+        margin-bottom: 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    #languageSettingsPanel .language-option:has(input:checked) {
+        border: 2px solid #1765ed;
+        background: #f0f6ff;
+    }
+
+    #languageSettingsPanel input {
+        width: 17px;
+        height: 17px;
+        accent-color: #1765ed;
+    }
+
+    #languageSettingsPanel .language-option span {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    #languageSettingsPanel .language-option strong {
+        font-size: 14px;
+        color: #263449;
+    }
+
+    #languageSettingsPanel .language-option small {
+        font-size: 12px;
+        color: #64748b;
+    }
+
+    body.dark-mode #languageSettingsPanel h3,
+    body.dark-mode #languageSettingsPanel .language-option strong {
+        color: #f9fafb;
+    }
+
+    body.dark-mode #languageSettingsPanel .language-description,
+    body.dark-mode #languageSettingsPanel .language-option small {
+        color: #cbd5e1;
+    }
+
+    body.dark-mode #languageSettingsPanel .language-option {
+        background: #111827;
+        border-color: #475569;
+    }
+
+    body.dark-mode #languageSettingsPanel .language-option:has(input:checked) {
+        background: #26364d;
+        border-color: #3b82f6;
+    }
+
+    /* PENGATURAN KEAMANAN */
+
+    #securitySettingsPanel {
+        display: none;
+        width: 100%;
+    }
+
+    #securitySettingsPanel h3 {
+        font-size: 16px;
+        color: #1f2937;
+        margin-bottom: 8px;
+    }
+
+    #securitySettingsPanel .language-description {
+        font-size: 13px;
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    #securitySettingsPanel input[type="password"] {
+        width: 100%;
+        height: 40px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        outline: none;
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    #securitySettingsPanel input[type="password"]:focus {
+        border-color: #1264f5;
+        box-shadow: 0 0 0 2px rgba(18, 100, 245, 0.1);
+    }
+
+    body.dark-mode #securitySettingsPanel h3 {
+        color: #f9fafb;
+    }
+
+    body.dark-mode #securitySettingsPanel .language-description {
+        color: #cbd5e1;
+    }
+
+    body.dark-mode #securitySettingsPanel input[type="password"] {
+        background: #111827;
+        color: #f9fafb;
+        border-color: #475569;
+    }
+
     </style>
 </head>
 
@@ -573,6 +1071,285 @@
                         </div>
 
                     </form>
+
+                    <!-- TAMBAHAN KONTEN NOTIFIKASI -->
+                    <div id="notificationSettingsPanel">
+
+                        <form id="notificationForm">
+
+                            <div class="settings-card">
+
+                                <h2>Pengaturan Notifikasi</h2>
+
+                                <div class="notification-row">
+                                    <div>
+                                        <strong>Aktifkan Notifikasi</strong>
+                                        <p>Terima pemberitahuan terbaru dari EduLearn.</p>
+                                    </div>
+
+                                    <input
+                                        type="checkbox"
+                                        class="notification-switch"
+                                        id="notificationEnabled"
+                                        checked
+                                    >
+                                </div>
+
+                                <div class="notification-types">
+
+                                    <h3>Jenis Notifikasi</h3>
+
+                                    <label class="notification-option">
+                                        <input type="checkbox" name="notif[]" value="tugas" checked>
+                                        Notifikasi tugas baru
+                                    </label>
+
+                                    <label class="notification-option">
+                                        <input type="checkbox" name="notif[]" value="materi" checked>
+                                        Pengumuman materi
+                                    </label>
+
+                                    <label class="notification-option">
+                                        <input type="checkbox" name="notif[]" value="deadline" checked>
+                                        Pengingat tenggat waktu
+                                    </label>
+
+                                    <label class="notification-option">
+                                        <input type="checkbox" name="notif[]" value="sistem" checked>
+                                        Informasi sistem
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="save-area">
+                                <button type="submit" class="save-button">
+                                    Simpan Perubahan
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                    <!-- AKHIR TAMBAHAN NOTIFIKASI -->
+
+
+                    <!-- TAMBAHAN PENGATURAN TAMPILAN -->
+
+                    <div id="appearanceSettingsPanel">
+
+                        <div class="settings-card">
+
+                            <h2>Pengaturan Tampilan</h2>
+
+                            <div class="appearance-section">
+
+                                <h3>Tema Aplikasi</h3>
+
+                                <p class="appearance-description">
+                                    Pilih tema tampilan yang ingin digunakan pada aplikasi EduLearn.
+                                </p>
+
+                                <div class="theme-options">
+
+                                    <!-- TEMA TERANG -->
+                                    <label class="theme-option">
+
+                                        <div class="theme-name">
+                                            <input type="radio"
+                                                name="appearance_theme"
+                                                value="light"
+                                                checked>
+                                            Terang
+                                        </div>
+
+                                        <div class="theme-preview light-preview">
+                                            <div class="preview-sidebar"></div>
+
+                                            <div class="preview-content">
+                                                <div class="preview-line"></div>
+                                                <div class="preview-line"></div>
+                                                <div class="preview-line"></div>
+                                            </div>
+                                        </div>
+
+                                    </label>
+
+                                    <!-- TEMA GELAP -->
+                                    <label class="theme-option">
+
+                                        <div class="theme-name">
+                                            <input type="radio"
+                                                name="appearance_theme"
+                                                value="dark">
+                                            Gelap
+                                        </div>
+
+                                        <div class="theme-preview dark-preview">
+                                            <div class="preview-sidebar"></div>
+
+                                            <div class="preview-content">
+                                                <div class="preview-line"></div>
+                                                <div class="preview-line"></div>
+                                                <div class="preview-line"></div>
+                                            </div>
+                                        </div>
+
+                                    </label>
+
+                                    <!-- TEMA OTOMATIS -->
+                                    <label class="theme-option">
+
+                                        <div class="theme-name">
+                                            <input type="radio"
+                                                name="appearance_theme"
+                                                value="auto">
+                                            Otomatis
+                                        </div>
+
+                                        <div class="theme-preview auto-preview">
+                                            <div class="preview-sidebar"></div>
+
+                                            <div class="preview-content">
+                                                <div class="preview-line"></div>
+                                                <div class="preview-line"></div>
+                                                <div class="preview-line"></div>
+                                            </div>
+                                        </div>
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="save-area">
+                            <button type="button"
+                                    class="save-button"
+                                    id="saveAppearance">
+                                Simpan Perubahan
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- AKHIR TAMBAHAN PENGATURAN TAMPILAN -->
+
+                    <!-- TAMBAHAN PENGATURAN BAHASA -->
+
+                    <div id="languageSettingsPanel">
+
+                        <div class="settings-card">
+
+                            <h2>Pengaturan Bahasa</h2>
+
+                            <div class="language-section">
+                                <h3>Bahasa Aplikasi</h3>
+
+                                <p class="language-description">
+                                    Pilih bahasa yang ingin digunakan pada aplikasi EduLearn.
+                                </p>
+
+                                <label class="language-option">
+                                    <input type="radio" name="app_language" value="id" checked>
+                                    <span>
+                                        <strong>Bahasa Indonesia</strong>
+                                        <small>Gunakan bahasa Indonesia</small>
+                                    </span>
+                                </label>
+
+                                <label class="language-option">
+                                    <input type="radio" name="app_language" value="en">
+                                    <span>
+                                        <strong>English</strong>
+                                        <small>Use English language</small>
+                                    </span>
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <div class="save-area">
+                            <button type="button"
+                                    class="save-button"
+                                    id="saveLanguage">
+                                Simpan Perubahan
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- AKHIR PENGATURAN BAHASA -->
+                    <!-- PENGATURAN KEAMANAN -->
+
+                    <div id="securitySettingsPanel" style="display: none;">
+
+                        <div class="settings-card">
+
+                            <h2>Pengaturan Keamanan</h2>
+
+                            <div class="language-section">
+
+                                <h3>Ubah Password</h3>
+
+                                <p class="language-description">
+                                    Perbarui password akun untuk menjaga keamanan akun EduLearn.
+                                </p>
+
+                                <div class="form-row">
+                                    <label for="oldPassword">Password Lama</label>
+                                    <input
+                                        type="password"
+                                        id="oldPassword"
+                                        placeholder="Masukkan password lama"
+                                    >
+                                </div>
+
+                                <div class="form-row">
+                                    <label for="newPassword">Password Baru</label>
+                                    <input
+                                        type="password"
+                                        id="newPassword"
+                                        placeholder="Masukkan password baru"
+                                    >
+                                </div>
+
+                                <div class="form-row">
+                                    <label for="confirmPassword">Konfirmasi Password</label>
+                                    <input
+                                        type="password"
+                                        id="confirmPassword"
+                                        placeholder="Masukkan ulang password baru"
+                                    >
+                                </div>
+
+                                <label class="notification-option">
+                                    <input type="checkbox" id="showPassword">
+                                    Tampilkan password
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <div class="save-area">
+                            <button
+                                type="button"
+                                class="save-button"
+                                id="saveSecurity"
+                            >
+                                Simpan Perubahan
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- AKHIR PENGATURAN KEAMANAN -->
+
                 </div>
 
             </div>
@@ -594,7 +1371,234 @@
                 reader.readAsDataURL(file);
             }
         });
-    </script>
 
+        // TAMBAHAN FUNGSI MENU NOTIFIKASI
+        const settingsMenuButtons = document.querySelectorAll('.settings-menu button');
+
+        const generalForm = document.querySelector('.settings-content > form');
+        const notificationPanel = document.getElementById('notificationSettingsPanel');
+        const appearancePanel = document.getElementById('appearanceSettingsPanel');
+
+        const settingsPanels = {
+            'Umum': generalForm,
+            'Notifikasi': notificationPanel,
+            'Tampilan': appearancePanel
+        };
+
+        settingsMenuButtons.forEach(button => {
+            button.addEventListener('click', function () {
+
+                const menuName = this.textContent.trim();
+
+                settingsMenuButtons.forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                this.classList.add('active');
+
+                Object.values(settingsPanels).forEach(panel => {
+                    if (panel) panel.style.display = 'none';
+                });
+
+                if (settingsPanels[menuName]) {
+                    settingsPanels[menuName].style.display =
+                        menuName === 'Umum' ? 'block' : 'block';
+                }
+            });
+        });
+
+
+        // SIMPAN NOTIFIKASI
+
+        document.getElementById('notificationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const notificationData = {
+                enabled: document.getElementById('notificationEnabled').checked,
+                types: Array.from(
+                    document.querySelectorAll('input[name="notif[]"]:checked')
+                ).map(item => item.value)
+            };
+
+            localStorage.setItem(
+                'edulearn_notification_settings',
+                JSON.stringify(notificationData)
+            );
+
+            alert('Pengaturan notifikasi berhasil disimpan!');
+        });
+
+        const savedNotification = localStorage.getItem('edulearn_notification_settings');
+
+        if (savedNotification) {
+            const data = JSON.parse(savedNotification);
+
+            document.getElementById('notificationEnabled').checked = data.enabled;
+
+            document.querySelectorAll('input[name="notif[]"]').forEach(item => {
+                item.checked = data.types.includes(item.value);
+            });
+        }
+
+
+        // SIMPAN TAMPILAN
+
+        document.getElementById('saveAppearance').addEventListener('click', function () {
+
+            const selectedTheme = document.querySelector(
+                'input[name="appearance_theme"]:checked'
+            ).value;
+
+            localStorage.setItem('edulearn_appearance', selectedTheme);
+
+            alert('Pengaturan tampilan berhasil disimpan!');
+        });
+
+        const savedAppearance = localStorage.getItem('edulearn_appearance');
+
+        if (savedAppearance) {
+            const selectedRadio = document.querySelector(
+                'input[name="appearance_theme"][value="' + savedAppearance + '"]'
+            );
+
+            if (selectedRadio) {
+                selectedRadio.checked = true;
+            }
+        }
+
+        // MENGATUR TEMA APLIKASI EDULEARN
+
+        const appearanceThemeRadios = document.querySelectorAll(
+            'input[name="appearance_theme"]'
+        );
+
+        // Menerapkan tema
+        function applyAppearanceTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            } else if (theme === 'light') {
+                document.body.classList.remove('dark-mode');
+            } else if (theme === 'auto') {
+                const systemDark = window.matchMedia(
+                    '(prefers-color-scheme: dark)'
+                ).matches;
+
+                document.body.classList.toggle('dark-mode', systemDark);
+            }
+        }
+
+        // Memilih tema
+        appearanceThemeRadios.forEach(radio => {
+            radio.addEventListener('change', function () {
+                applyAppearanceTheme(this.value);
+            });
+        });
+
+        // Tombol Simpan Perubahan
+        document.getElementById('saveAppearance').addEventListener('click', function () {
+            const selectedTheme = document.querySelector(
+                'input[name="appearance_theme"]:checked'
+            ).value;
+
+            localStorage.setItem('edulearn_appearance', selectedTheme);
+
+            applyAppearanceTheme(selectedTheme);
+
+            alert('Pengaturan tampilan berhasil disimpan!');
+        });
+
+        // Memuat tema tersimpan saat halaman dibuka
+        const currentSavedTheme = localStorage.getItem('edulearn_appearance') || 'light';
+
+        const currentThemeRadio = document.querySelector(
+            'input[name="appearance_theme"][value="' + currentSavedTheme + '"]'
+        );
+
+        if (currentThemeRadio) {
+            currentThemeRadio.checked = true;
+        }
+
+        applyAppearanceTheme(currentSavedTheme);
+
+
+        // PENGATURAN BAHASA
+
+        const languagePanel = document.getElementById('languageSettingsPanel');
+        const languageButtons = document.querySelectorAll('.settings-menu button');
+
+        // Mengatur tampilan menu Bahasa
+        languageButtons.forEach(button => {
+            button.addEventListener('click', function () {
+
+                languagePanel.style.display = 'none';
+
+                if (this.textContent.trim() === 'Bahasa') {
+                    languagePanel.style.display = 'block';
+                }
+
+            });
+        });
+
+        // Memuat bahasa tersimpan
+        const savedLanguage = localStorage.getItem('edulearn_language') || 'id';
+
+        const languageRadio = document.querySelector(
+            'input[name="app_language"][value="' + savedLanguage + '"]'
+        );
+
+        if (languageRadio) {
+            languageRadio.checked = true;
+        }
+
+        // Menyimpan bahasa
+        document.getElementById('saveLanguage').addEventListener('click', function () {
+
+            const selectedLanguage = document.querySelector(
+                'input[name="app_language"]:checked'
+            ).value;
+
+            localStorage.setItem('edulearn_language', selectedLanguage);
+
+            alert('Pengaturan bahasa berhasil disimpan!');
+        });
+
+        // MEMPERBAIKI NAVIGASI MENU PENGATURAN
+        const allSettingsButtons = document.querySelectorAll('.settings-menu button');
+
+        allSettingsButtons.forEach(button => {
+            button.addEventListener('click', function () {
+
+                const menuName = this.textContent.trim();
+
+                allSettingsButtons.forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                this.classList.add('active');
+
+                const panels = {
+                    'Umum': document.querySelector('.settings-content > form'),
+                    'Notifikasi': document.getElementById('notificationSettingsPanel'),
+                    'Tampilan': document.getElementById('appearanceSettingsPanel'),
+                    'Bahasa': document.getElementById('languageSettingsPanel'),
+                    'Keamanan': document.getElementById('securitySettingsPanel')
+                };
+
+
+                Object.values(panels).forEach(panel => {
+                    if (panel) {
+                        panel.style.display = 'none';
+                    }
+                });
+
+                if (panels[menuName]) {
+                    panels[menuName].style.display = 'block';
+                }
+
+            });
+        });
+
+
+    </script>
 </body>
 </html>

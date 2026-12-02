@@ -25,9 +25,36 @@ class UserController extends Controller
     public function guruIndex()
     {
         $users = User::latest()->get();
-
         return view('guru.users.index', compact('users'));
     }
+
+    // ==============================
+// GURU - TAMBAH PENGGUNA
+// ==============================
+
+    public function guruCreate()
+    {
+        return view('guru.users.create');
+    }
+
+    public function guruStore(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:8',
+            'role' => 'required|in:guru,siswa',
+        ]);
+
+        $validated['password'] = Hash::make($validated['password']);
+
+        User::create($validated);
+
+        return redirect()
+            ->route('guru.users.index')
+            ->with('success', 'Pengguna berhasil ditambahkan.');
+    }
+
 
     // ==============================
     // ADMIN - TAMBAH PENGGUNA

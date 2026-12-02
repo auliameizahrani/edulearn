@@ -381,7 +381,7 @@
 
         <a href="{{ route('guru.assignments.create') }}" class="btn-upload">
             <span style="font-size:16px; font-weight:bold;">＋</span>
-            Upload Materi
+            Upload Tugas
         </a>
     </div>
 

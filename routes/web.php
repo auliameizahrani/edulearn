@@ -115,8 +115,15 @@ Route::middleware(['auth', 'role:guru'])
             ->name('grades.update');
 
         // Pengguna Guru
+        // Pengguna Guru
         Route::get('/users', [UserController::class, 'guruIndex'])
             ->name('users.index');
+
+        Route::get('/users/create', [UserController::class, 'guruCreate'])
+            ->name('users.create');
+
+        Route::post('/users', [UserController::class, 'guruStore'])
+            ->name('users.store');
 
         // Jadwal Guru
         Route::get('/schedules', [ScheduleController::class, 'teacherIndex'])
