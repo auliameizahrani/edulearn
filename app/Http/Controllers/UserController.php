@@ -134,4 +134,6 @@ class UserController extends Controller
             ->route('admin.users.index')
             ->with('success', 'Pengguna berhasil dihapus.');
     }
+
+    
 }

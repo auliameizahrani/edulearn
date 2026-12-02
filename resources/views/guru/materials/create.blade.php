@@ -267,18 +267,18 @@
             @csrf
 
             <div class="form-group">
-                <label class="form-label">Kelas dan Mata Pelajaran</label>
+                <label class="form-label">Kelas</label>
 
-                <select name="class_subject_id" class="form-select" required>
-                    <option value="">Pilih kelas dan mata pelajaran</option>
+                <select id="classSelect" class="form-select" required>
+                    <option value="">Pilih kelas...</option>
+                </select>
+            </div>
 
-                    @foreach($classSubjects as $classSubject)
-                        <option value="{{ $classSubject->id }}"
-                            {{ old('class_subject_id') == $classSubject->id ? 'selected' : '' }}>
-                            {{ $classSubject->classroom->name ?? 'Kelas' }}
-                            - {{ $classSubject->subject->name ?? 'Mata Pelajaran' }}
-                        </option>
-                    @endforeach
+            <div class="form-group">
+                <label class="form-label">Mata Pelajaran</label>
+
+                <select name="class_subject_id" id="subjectSelect" class="form-select" required disabled>
+                    <option value="">Pilih kelas terlebih dahulu...</option>
                 </select>
 
                 @error('class_subject_id')
@@ -464,6 +464,74 @@
 
     typeSelect.addEventListener('change', updateForm);
     updateForm();
+</script>
+@php
+    $classSubjectsJson = $classSubjects->map(function ($cs) {
+        return [
+            'id'          => $cs->id,
+            'classId'     => $cs->class_id,
+            'className'   => $cs->classroom->name ?? 'Kelas',
+            'subjectName' => $cs->subject->name ?? 'Mata Pelajaran',
+        ];
+    })->values()->all();
+
+    $oldSelectedJson = old('class_subject_id');
+@endphp
+
+<script>
+    const classSubjectsData = @json($classSubjectsJson);
+
+    const classSelect   = document.getElementById('classSelect');
+    const subjectSelect = document.getElementById('subjectSelect');
+    const oldSelected   = @json($oldSelectedJson);
+
+    function buildClassOptions() {
+        const unique = {};
+        classSubjectsData.forEach(cs => {
+            if (!unique[cs.classId]) unique[cs.classId] = cs.className;
+        });
+        Object.entries(unique).forEach(([classId, name]) => {
+            const opt = document.createElement('option');
+            opt.value = classId;
+            opt.textContent = name;
+            classSelect.appendChild(opt);
+        });
+    }
+
+    function buildSubjectOptions(selectedClassId) {
+        subjectSelect.innerHTML = '<option value="">Pilih mata pelajaran...</option>';
+
+        if (!selectedClassId) {
+            subjectSelect.disabled = true;
+            return;
+        }
+
+        classSubjectsData
+            .filter(cs => String(cs.classId) === String(selectedClassId))
+            .forEach(cs => {
+                const opt = document.createElement('option');
+                opt.value = cs.id;
+                opt.textContent = cs.subjectName;
+                subjectSelect.appendChild(opt);
+            });
+
+        subjectSelect.disabled = false;
+    }
+
+    classSelect.addEventListener('change', () => {
+        buildSubjectOptions(classSelect.value);
+    });
+
+    buildClassOptions();
+
+    if (oldSelected) {
+        const match = classSubjectsData.find(cs => String(cs.id) === String(oldSelected));
+        if (match) {
+            classSelect.value = match.classId;
+            buildSubjectOptions(match.classId);
+            subjectSelect.value = match.id;
+        }
+    }
 </script>
 
 </body>

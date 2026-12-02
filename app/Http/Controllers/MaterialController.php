@@ -279,4 +279,32 @@ class MaterialController extends Controller
             ->route('guru.materials.index')
             ->with('success', 'Materi berhasil dihapus.');
     }
+
+    public function download(Material $material)
+    {
+        // Cek pemilik materi
+        if ($material->teacher_id !== auth()->id()) {
+            abort(403, 'Anda tidak memiliki akses ke materi ini.');
+        }
+
+        // Cek file_path ada di database
+        if (!$material->file_path) {
+            return back()->with('error', 'File tidak ditemukan.');
+        }
+
+        // Bangun path fisik LANGSUNG pakai helper global
+        // (storage_path() return string → VS Code tidak protes)
+        $path = storage_path('app/public/' . $material->file_path);
+
+        // Cek file fisik benar-benar ada
+        if (!file_exists($path)) {
+            return back()->with('error', 'File fisik tidak ditemukan di server. Jalankan: php artisan storage:link');
+        }
+
+        // Nama file saat didownload
+        $filename = $material->title . '.' . pathinfo($material->file_path, PATHINFO_EXTENSION);
+
+        // Download pakai response()->download() (return type jelas)
+        return response()->download($path, $filename);
+}
 }

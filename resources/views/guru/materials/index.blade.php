@@ -396,15 +396,13 @@
                     </div>
 
                     @if($type === 'pdf' && $material->file_path)
-                        <a
-                            href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($material->file_path) }}"
-                            class="download-btn"
-                            download
-                            title="Download PDF"
-                        >
-                            <x-lucide-download style="width: 20px; height: 20px;" />
-                        </a>
-
+                    <a
+                        href="{{ route('guru.materials.download', $material->id) }}"
+                        class="download-btn"
+                        title="Download PDF"
+                    >
+                        <x-lucide-download style="width: 20px; height: 20px;" />
+                    </a>
                     @elseif($type === 'video' && $material->description)
                         <a
                             href="{{ $material->description }}"

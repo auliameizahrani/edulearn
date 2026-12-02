@@ -24,6 +24,7 @@ use App\Http\Controllers\GradeController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\SubmissionController;
 use App\Http\Controllers\StudentGradeController;
+use App\Http\Controllers\NotificationController;
 
 
 // HALAMAN UTAMA
@@ -105,6 +106,9 @@ Route::middleware(['auth', 'role:guru'])
             ->name('classes.index');
 
         // Materi Guru
+        Route::get('/materials/{material}/download', [MaterialController::class, 'download'])
+            ->name('materials.download');
+
         Route::resource('materials', MaterialController::class);
 
         // Tugas Guru
@@ -126,7 +130,6 @@ Route::middleware(['auth', 'role:guru'])
         Route::put('/grades/{submission}', [GradeController::class, 'update'])
             ->name('grades.update');
 
-        // Pengguna Guru
         // Pengguna Guru
         Route::get('/users', [UserController::class, 'guruIndex'])
             ->name('users.index');
@@ -179,6 +182,17 @@ Route::middleware(['auth', 'role:siswa'])
             ->name('schedules.index');
     });
 
+    // NOTIFIKASI (semua role)
+    Route::middleware(['auth'])->group(function () {
+        Route::get('/notifications/data', [NotificationController::class, 'data'])
+            ->name('notifications.data');
+
+        Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
+            ->name('notifications.read-all');
+
+        Route::post('/notifications/{notification}/read', [NotificationController::class, 'markAsRead'])
+            ->name('notifications.read');
+    });
 
 // AUTHENTICATION BREEZE
 require __DIR__.'/auth.php';

@@ -19,5 +19,11 @@ class DatabaseSeeder extends Seeder
                 'role' => 'admin',
             ]
         );
+
+        $this->call([
+            ClassSeeder::class,
+            SubjectSeeder::class,
+            ClassSubjectSeeder::class,
+        ]);
     }
 }

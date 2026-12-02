@@ -38,4 +38,14 @@ class ClassRoom extends Model
             'student_id'
         )->withTimestamps();
     }
+
+    public function subjects(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Subject::class,
+            'class_subjects',
+            'class_id',
+            'subject_id'
+        );
+    }
 }

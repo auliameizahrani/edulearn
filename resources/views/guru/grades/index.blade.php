@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Penilaian - EduLearn</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -594,9 +595,21 @@
     </button>
 
     <div class="topbar-right">
-        <div class="notification">
-            <x-lucide-bell style="width: 20px; height: 20px;" />
-            <span class="notification-dot"></span>
+        <div class="notification" id="notificationBell" style="position: relative;">
+            <button type="button" id="bellBtn" style="background:none; border:none; cursor:pointer; position:relative; padding:5px;">
+                <x-lucide-bell style="width: 22px; height: 22px;" />
+                <span id="bellBadge" style="position:absolute; top:-2px; right:-2px; background:#ef4444; color:white; font-size:10px; font-weight:bold; border-radius:50%; width:16px; height:16px; display:none; align-items:center; justify-content:center;">0</span>
+            </button>
+
+            <div id="notifDropdown" style="display:none; position:absolute; top:40px; right:0; width:300px; background:white; border:1px solid #e2e8f0; border-radius:10px; box-shadow:0 10px 15px -3px rgba(0,0,0,0.1); z-index:999; overflow:hidden;">
+                <div style="padding:12px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; font-weight:600; font-size:14px;">
+                    Notifikasi
+                    <button id="markAllBtn" style="background:none; border:none; color:#1264f5; font-size:12px; cursor:pointer;">Tandai semua dibaca</button>
+                </div>
+                <div id="notifList" style="max-height:300px; overflow-y:auto;">
+                    <div style="padding:20px; text-align:center; color:#94a3b8; font-size:13px;">Memuat...</div>
+                </div>
+            </div>
         </div>
 
         <div class="profile">
@@ -870,6 +883,65 @@
         URL.revokeObjectURL(url);
     });
 </script>
+<script>
+    const bellBtn = document.getElementById('bellBtn');
+    const bellBadge = document.getElementById('bellBadge');
+    const notifDropdown = document.getElementById('notifDropdown');
+    const notifList = document.getElementById('notifList');
+    const markAllBtn = document.getElementById('markAllBtn');
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
+    function loadNotifications() {
+        fetch('/notifications/data', { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        .then(res => res.json())
+        .then(data => {
+            if (data.unread_count > 0) {
+                bellBadge.style.display = 'flex';
+                bellBadge.textContent = data.unread_count > 9 ? '9+' : data.unread_count;
+            } else { bellBadge.style.display = 'none'; }
+
+            if (data.notifications.length === 0) {
+                notifList.innerHTML = '<div style="padding:20px; text-align:center; color:#94a3b8; font-size:13px;">Belum ada notifikasi.</div>';
+                return;
+            }
+
+            notifList.innerHTML = data.notifications.map(n => `
+                <a href="${n.link || '#'}" class="notif-item" data-id="${n.id}" style="display:block; padding:12px; border-bottom:1px solid #f1f5f9; text-decoration:none; color:inherit; background:${n.is_read ? 'white' : '#eff6ff'};">
+                    <div style="font-weight:600; font-size:13px; color:#111;">${n.title}</div>
+                    <div style="font-size:12px; color:#64748b; margin-top:2px;">${n.message || ''}</div>
+                    <div style="font-size:11px; color:#94a3b8; margin-top:4px;">${n.created_at}</div>
+                </a>
+            `).join('');
+        });
+    }
+
+    bellBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = notifDropdown.style.display === 'block';
+        notifDropdown.style.display = isOpen ? 'none' : 'block';
+        if (!isOpen) loadNotifications();
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!document.getElementById('notificationBell').contains(e.target)) { notifDropdown.style.display = 'none'; }
+    });
+
+    notifList.addEventListener('click', (e) => {
+        const item = e.target.closest('.notif-item');
+        if (!item) return;
+        const link = item.getAttribute('href');
+        const id = item.dataset.id;
+        if (item.style.background !== 'white') {
+            item.style.background = 'white';
+            fetch(`/notifications/${id}/read`, { method: 'POST', headers: { 'X-CSRF-TOKEN': csrfToken, 'Accept': 'application/json' } }).then(() => { loadNotifications(); if (link && link !== '#') window.location.href = link; });
+        } else { if (link && link !== '#') window.location.href = link; }
+    });
+
+    markAllBtn.addEventListener('click', () => {
+        fetch('/notifications/read-all', { method: 'POST', headers: { 'X-CSRF-TOKEN': csrfToken, 'Accept': 'application/json' } }).then(() => loadNotifications());
+    });
+
+    loadNotifications();
+</script>
 </body>
 </html>
