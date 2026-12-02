@@ -183,7 +183,6 @@
             box-shadow: 3px 4px 0px #1264f5;
         }
 
-        /* TASK LIST PANEL */
         .task-card {
             background: white;
             border: 1px solid #e2e8f0;

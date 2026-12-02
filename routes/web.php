@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -55,22 +56,33 @@ Route::middleware(['auth', 'role:admin'])
     ->name('admin.')
     ->group(function () {
 
+        // Manajemen Pengguna
         Route::resource('users', UserController::class);
 
+        // Manajemen Kelas
         Route::resource('classes', ClassRoomController::class)
             ->parameters(['classes' => 'class']);
 
+        // Manajemen Mata Pelajaran
         Route::resource('subjects', SubjectController::class);
 
+        // Relasi Kelas dan Mata Pelajaran
         Route::resource('class-subjects', ClassSubjectController::class)
             ->parameters(['class-subjects' => 'classSubject']);
 
+        // Manajemen Tugas Admin (halaman slicing)
+        Route::get('/assignments', function () {
+            return view('admin.assignments.index');
+        })->name('assignments.index');
+
+        // Pengaturan
         Route::get('/settings', [SettingController::class, 'index'])
             ->name('settings.index');
 
         Route::put('/settings', [SettingController::class, 'update'])
             ->name('settings.update');
 
+        // Jadwal
         Route::resource('schedules', ScheduleController::class)
             ->only(['index', 'store', 'update', 'destroy']);
     });
@@ -92,13 +104,13 @@ Route::middleware(['auth', 'role:guru'])
         Route::get('/classes', [TeacherController::class, 'classes'])
             ->name('classes.index');
 
-        // Materi
+        // Materi Guru
         Route::resource('materials', MaterialController::class);
 
-        // Tugas
+        // Tugas Guru
         Route::resource('assignments', AssignmentController::class);
 
-        // Penilaian
+        // Penilaian Guru
         Route::get('/grades', [GradeController::class, 'index'])
             ->name('grades.index');
 
